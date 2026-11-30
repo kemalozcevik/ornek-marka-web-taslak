@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Örnek Marka — Tişört, Ayakkabı & Jean</title>
+  <style>
+    :root {
+      --bg: #0f141c;
+      --surface: #171f2b;
+      --text: #eef1f5;
+      --muted: #9aa6b8;
+      --accent: #3b6ea5;
+      --accent-soft: rgba(59, 110, 165, 0.18);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Üst Menü */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 20, 28, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 1.05rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Açılış Alanı */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #8ab4e8;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Kategoriler */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* İletişim / Alt Kısım */
+    footer {
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">ÖRNEK MARKA</a>
+      <nav>
+        <a href="#koleksiyon">Koleksiyon</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Yeni Sezon Hazırlığı</span>
+        <h1>Tişört, ayakkabı ve sağlam jean çizgisi.</h1>
+        <p>
+          Gösterişten uzak, günlük tempoya dayanıklı parçalar. Altyapı hazır; ürün kartları,
+          görseller ve sipariş akışı adım adım eklenecek.
+        </p>
+        <a href="#koleksiyon" class="btn">Kategorileri Gör</a>
+      </div>
+    </section>
+
+    <section id="koleksiyon" class="section">
+      <div class="container">
+        <h2 class="section-title">Ana Kategoriler</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Tişörtler</h3>
+            <p>Rahat kesim, günlük kullanıma uygun kumaş ve sade baskı/düz seçenekler.</p>
+          </article>
+          <article class="card">
+            <h3>Ayakkabılar</h3>
+            <p>Sokakta ve gün boyu kullanımda formunu koruyan taban ve üst yapı.</p>
+          </article>
+          <article class="card">
+            <h3>Jean</h3>
+            <p>Farklı kalıp ve yıkama tonlarıyla temel gardırop parçaları.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimizda" class="section">
+      <div class="container">
+        <h2 class="section-title">Kısa Not</h2>
+        <p style="color: var(--muted); max-width: 60ch;">
+          Bu sayfa şu an taslak iskelet olarak duruyor. İleride ürün listesi, beden tablosu,
+          WhatsApp/Instagram yönlendirmesi veya sepet/sipariş altyapısı eklenebilir.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="iletisim">
+    <div class="container footer-inner">
+      <span>© <span id="yil"></span> Örnek Marka</span>
+      <span>İletişim: ornek@eposta.com</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yil").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
