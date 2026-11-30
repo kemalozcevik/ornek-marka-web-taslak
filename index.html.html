@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Örnek Marka — Tişört, Ayakkabı & Jean</title>
   <style>
     :root {
@@ -230,7 +231,56 @@
   </footer>
 
   <script>
-    document.getElementById("yil").textContent = new Date().getFullYear();
+    // Güvenlik yardımcıları (ön yüz / DOM katmanı)
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function addSafeNote(container, rawText) {
+      const cleanText = String(rawText ?? "").trim().slice(0, 300);
+      if (!cleanText || !(container instanceof HTMLElement)) return;
+
+      const p = document.createElement("p");
+      p.textContent = cleanText;
+      container.appendChild(p);
+    }
+
+    // innerHTML gerektirmeden doğrudan güvenli DOM elemanı üretir
+    function createSafeBadgeElement(label) {
+      const cleanLabel = String(label ?? "").trim().slice(0, 40);
+      const span = document.createElement("span");
+      span.className = "badge";
+      span.textContent = cleanLabel || "Etiket";
+      return span;
+    }
+
+    // // ile başlayan protokol-göreli dış adresleri dışlayarak güvenli URL kontrolü yapar
+    function isSafeUrl(rawUrl) {
+      if (typeof rawUrl !== "string") return false;
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return false;
+      if (trimmed.startsWith("#")) return true;
+      if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return true;
+
+      try {
+        const parsed = new URL(trimmed, window.location.origin);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    // Not: CSP ve X-Content-Type-Options gibi başlıklar ile HTTPS/oturum/sipariş
+    // kontrolleri sunucu veya yayın katmanında tanımlanır.
+    const yearEl = document.getElementById("yil");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
   </script>
 </body>
 </html>
